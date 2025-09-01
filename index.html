@@ -1,0 +1,379 @@
+<!DOCTYPE html> <!-- Deklarasyon na ang file ay HTML5 -->
+<html lang="en"> <!-- Wika ng buong page ay English -->
+<head>
+<meta charset="UTF-8"> <!-- Character encoding para maayos ang lahat ng simbolo/character -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsive sa mobile at desktop -->
+<title>Rhai's Laptop Shop</title> <!-- Title na makikita sa browser tab -->
+<style>
+/* ===== BODY STYLING ===== */
+body {
+  font-family: Arial, sans-serif; /* Pangkalahatang font ng buong page */
+  margin: 0; /* Tanggal default margin */
+  padding: 0; /* Tanggal default padding */
+  background-image: url('bg.jpeg'); /* Background image ng buong website */
+  background-size: cover; /* Para laging sakto ang image */
+  background-repeat: no-repeat; /* Hindi uulit ang image */
+  background-attachment: fixed; /* Para di gumalaw habang nag-scroll */
+  text-align:center; /* Sentro lahat ng text by default */
+  font-size: 13px; /* Base font size */
+}
+
+/* ===== NAVIGATION BAR ===== */
+nav {
+  background-color: gray; /* Kulay ng background */
+  padding: 10px; /* Space sa loob */
+  display: flex; /* Flex layout para maayos ang buttons */
+  justify-content: center; /* Sentro horizontal */
+  align-items: center; /* Sentro vertical */
+  font-family: Times New Roman; /* Ibang font para sa nav */
+  gap: 15px; /* Espasyo sa pagitan ng mga buttons */
+  position: static; /* Normal position (hindi fixed) */
+  flex-direction: row; /* Horizontal ang arrangement */
+  box-shadow: none; /* Walang shadow */
+  border-radius: 0;  /* Walang bilugan sa gilid */
+}
+
+nav button {
+  color: black; /* Text color */
+  background: white; /* Button background */
+  border: 1px solid black; /* Border ng button */
+  margin: 0;  /* Walang extra margin */
+  font-size: 16px; /* Laki ng text */
+  cursor: pointer; /* Cursor magiging kamay */
+  border-radius: 5px; /* Kaunting bilog ang gilid */
+  transition: transform 0.2s; /* Smooth scaling kapag hover */
+}
+
+nav button:hover {
+  transform: scale(1.05); /* Lumalaki ng bahagya pag naka-hover */
+}
+
+/* ===== CART ICON & COUNTER ===== */
+#cart-icon {
+  position: relative; /* Para ma-position ang counter sa ibabaw nito */
+}
+
+#cart-count {
+  position: absolute; /* Nakapatong sa cart button */
+  top: -8px; /* Galaw pataas */
+  right: -10px; /* Galaw pakanan */
+  background: red; /* Kulay ng badge */
+  color: white; /* Text color */
+  font-size: 12px; /* Maliit na text */
+  padding: 2px 6px; /* Padding sa loob */
+  border-radius: 50%; /* Gawing bilog */
+}
+
+/* ===== SECTIONS ===== */
+section {
+  display: none; /* Default nakatago */
+  padding: 20px; /* Space sa loob */
+}
+
+section.active {
+  display: block; /* Lalabas kung active */
+}
+
+/* ===== PRODUCT BOX ===== */
+.product {
+  border: 5px solid gray; /* Border ng product box */
+  border-radius: 8px; /* Konting bilog ang gilid */
+  padding: 10px; /* Space sa loob */
+  margin: 10px; /* Space sa labas */
+  display: inline-block; /* Para pwede silang magtabi */
+  width: 200px; /* Lapad ng product box */
+  text-align: center; /* Sentro lahat ng text sa loob */
+  background-color: white; /* Puting background */
+  color: green; /* Kulay ng text */
+}
+
+.product img {
+  max-width: 100%; /* Laging kasya sa box */
+  height: 150px; /* Taas ng larawan */
+  object-fit: cover; /* Hindi madidistort */
+  border-radius: 8px; /* Kaunting bilog ang gilid ng image */
+}
+
+/* ===== PRODUCT BUTTONS ===== */
+.addToCart-btn{
+  background-color: yellow; /* Kulay ng Add to Cart button */
+}
+
+.Checkout-btn{
+  background-color: red; /* Kulay ng Checkout button */
+  color: white; /* Puting text */
+}
+
+/* ===== LOGO STYLING ===== */
+#logo{
+  width: 100px; /* Lapad ng logo */
+  height: 100px; /* Taas ng logo */
+  border-radius: 50%; /* Bilog na logo */
+  object-fit: cover; /* Hindi madidistort */
+}
+
+/* ===== CHECKOUT FORM CONTAINER ===== */
+#user-info {
+  max-width: 400px; /* Lapad ng form */
+  margin: 20px auto; /* Sentro ang form */
+  padding: 20px; /* Space sa loob */
+  border: 2px solid gray; /* Border */
+  border-radius: 10px; /* Bilugan ang gilid */
+  background-color: rgba(255, 255, 255, 0.9); /* Medyo transparent na puti */
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2); /* Kaunting shadow */
+}
+
+#user-info h3 {
+  margin-top: 0; /* Alisin taas na space */
+}
+
+#user-info label {
+  display: block; /* Isa sa isang linya */
+  margin-bottom: 10px; /* Space sa ilalim */
+  text-align: left; /* Align sa kaliwa */
+  font-weight: bold; /* Gawing bold */
+}
+
+#user-info input, #user-info textarea, #user-info select {
+  width: 100%; /* Sakop buong lapad */
+  padding: 8px; /* Space sa loob */
+  margin-top: 5px; /* Kaunting taas na space */
+  border: 1px solid gray; /* Border */
+  border-radius: 5px; /* Bilugan konti */
+  box-sizing: border-box; /* Para di sumobra sa lapad */
+}
+
+/* ===== PLACE ORDER BUTTON ===== */
+#user-info button {
+  width: 100%; /* Sakop buong lapad */
+  padding: 10px; /* Space sa loob */
+  background-color: green; /* Kulay ng button */
+  color: white; /* Text color */
+  border: none; /* Walang border */
+  border-radius: 5px; /* Bilugan konti */
+  font-size: 16px; /* Laki ng text */
+  cursor: pointer; /* Kamay pag hover */
+  transition: background-color 0.3s, transform 0.2s; /* Smooth hover effect */
+}
+
+#user-info button:hover {
+  background-color: darkgreen; /* Mas madilim pag hover */
+  transform: scale(1.05); /* Lumalaki bahagya */
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION BAR ===== -->
+<nav>
+  <!-- Mga button para magpalit ng section -->
+  <button onclick="showSection('home')">Home</button>
+  <button onclick="showSection('products')">Available Products</button>
+  <button onclick="showSection('about')">About Us</button>
+  <!-- Cart icon na may counter -->
+  <button id="cart-icon" onclick="showSection('cart')">🛒 Cart 
+    <span id="cart-count">0</span>
+  </button>
+</nav>
+
+<!-- ===== HOME SECTION ===== -->
+<section id="home" class="active"> <!-- Default section na makikita pag open -->
+  <img src="logo.jpg" alt="logo" id="logo"> <!-- Logo ng shop -->
+  <h1>Welcome to Rhai's Laptop Shop</h1>
+  <p>
+    <h3>
+      Discover the latest gadgets and quality products at unbeatable prices. 
+      Browse our collection, enjoy seamless shopping, and experience fast, reliable delivery right to your doorstep.
+      Thank you for choosing us—your satisfaction is our priority!
+    </h3>
+  </p>
+</section>
+
+<!-- ===== PRODUCTS SECTION ===== -->
+<section id="products">
+  <h1>Available Laptops</h1>
+  <div id="product-list"></div> <!-- Dito lalabas ang mga products gamit JavaScript -->
+</section>
+
+<!-- ===== ABOUT US SECTION ===== -->
+<section id="about">
+  <h1>About Us</h1>
+  <p>
+    <h3>
+      At Rhai's Online Shop, we are passionate about bringing you high-quality products at affordable prices.
+      Our mission is to provide a seamless shopping experience, whether you’re looking for the latest gadgets, accessories, or everyday essentials.
+      <br><br>
+      We believe in excellent customer service, fast delivery, and building trust with every purchase.
+      Thank you for choosing Rhai's Online Shop—where quality meets convenience!
+    </h3>
+  </p>
+</section>
+
+<!-- ===== CART SECTION ===== -->
+<section id="cart">
+  <h2>Your Cart</h2>
+  <ul id="cart-items"></ul> <!-- Listahan ng laman ng cart -->
+  <p>Total: $<span id="cart-total">0</span></p>
+
+  <!-- ===== USER CHECKOUT FORM ===== -->
+  <div id="user-info">
+    <h3>Checkout Information</h3>
+    <label>
+      Name:
+      <input type="text" id="user-name" placeholder="Enter your name">
+    </label>
+    <label>
+      Address:
+      <textarea id="user-address" placeholder="Enter your address"></textarea>
+    </label>
+    <label>
+      Payment Method:
+      <select id="payment-method">
+        <option value="">Select payment method</option>
+        <option value="Cash">Cash On Delivery</option>
+        <option value="Credit Card">Credit Card</option>
+        <option value="Gcash">Gcash</option>
+      </select>
+    </label>
+    <button onclick="placeOrder()">Place Order</button> <!-- Tawagin ang function na placeOrder() -->
+  </div>
+</section>
+
+<!-- ===== JAVASCRIPT SECTION ===== -->
+<script>
+// ===== PRODUCT DATA (PARA SA SHOP) =====
+const products = [ 
+  { id: 1, name: "Acer Aspire 5", price: 500, image: "Acer Aspire 5.jpeg" ,rating:5},
+  { id: 2, name: "Dell Inspiron 15", price: 650, image: "Del Inspiron 15.jpeg" ,rating:4},
+  { id: 3, name: "HP Pavilion 14", price: 620, image: "HP Pavilion 14.jpeg" ,rating:5},
+  { id: 4, name: "Lenovo IdeaPad 3", price: 550, image: "Lenovo IdeaPad 3.jpeg" ,rating:5},
+  { id: 5, name: "ASUS VivoBook 15", price: 580, image: "ASUS VivoBook 15.jpeg" ,rating:4},
+  { id: 6, name: "MacBook Air M1", price: 999, image: "MacBook Air M1.jpeg" ,rating:5},
+  { id: 7, name: "MSI Modern 14", price: 750, image: "MSI Modern 14.jpeg" ,rating:4},
+  { id: 8, name: "Razer Blade 15", price: 1200,image: "Razer Blade 15.jpeg" ,rating:4},
+  { id: 9, name: "Acer Swift 3", price: 640, image: "Acer Swift 3.jpeg" ,rating:5},
+  { id: 10, name: "HP Envy x360", price: 850,image: "HP Envy x360.jpeg" ,rating:5},
+];
+
+// ===== CART ARRAY =====
+let cart = []; // Paglalagyan ng mga in-add na products
+
+// ===== FUNCTION: SHOW SECTION =====
+function showSection(id) { 
+  // Itago lahat ng section
+  document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+  // Ipakita ang napiling section
+  document.getElementById(id).classList.add('active');
+}
+
+// ===== FUNCTION: RENDER PRODUCTS =====
+function renderProducts() {
+  const container = document.getElementById('product-list');
+  container.innerHTML = ''; // I-clear muna
+
+  // Loop lahat ng products at ipakita sa HTML
+  products.forEach(product => { 
+    const div = document.createElement('div'); 
+    div.className = 'product';
+    div.innerHTML = `
+      <img src="${product.image}" alt="${product.name}">
+      <h3>${product.name}</h3>
+      <p>$${product.price}</p>
+      <p>${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5 - Math.floor(product.rating))} (${product.rating})</p>
+      <button class="addToCart-btn" onclick="addToCart(${product.id})">Add to Cart</button>
+      <button class="Checkout-btn" onclick="checkoutNow(${product.id})">Checkout Now</button>
+    `;
+    container.appendChild(div);
+  });
+}
+
+// ===== FUNCTION: RENDER CART =====
+function renderCart() {
+  const list = document.getElementById('cart-items'); 
+  list.innerHTML = ''; // Clear list
+  let total = 0; // Panimulang total
+
+  // Ipakita bawat item sa cart
+  cart.forEach(item => { 
+    const li = document.createElement('li'); 
+    li.textContent = `${item.name} - $${item.price}`;
+    list.appendChild(li); 
+    total += item.price; // Add sa total
+  });
+
+  // Ipakita total at bilang ng items
+  document.getElementById('cart-total').textContent = total;
+  document.getElementById('cart-count').textContent = cart.length;
+}
+
+// ===== FUNCTION: ADD TO CART =====
+function addToCart(id) {
+  const product = products.find(p => p.id === id); // Hanapin ang product
+  cart.push(product); // I-add sa cart
+  renderCart(); // I-update ang cart display
+  console.log(`${product.name} added to cart!`);
+}
+
+// ===== FUNCTION: CHECKOUT SINGLE ITEM =====
+function checkoutNow(id) {
+  const product = products.find(p => p.id === id);
+
+  // Burahin muna cart at i-add lang itong item
+  cart = [product];
+  renderCart();
+
+  // Ipakita ang cart section
+  showSection('cart');
+
+  // I-scroll pababa sa form
+  document.getElementById('user-info').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ===== FUNCTION: PLACE ORDER =====
+function placeOrder() {
+  if (cart.length === 0) { // Kung walang laman ang cart
+    alert('Your cart is empty!');
+    return;
+  }
+
+  // Kunin user details
+  const name = document.getElementById('user-name').value.trim();
+  const address = document.getElementById('user-address').value.trim();
+  const payment = document.getElementById('payment-method').value;
+
+  // Validation: Kung may kulang
+  if (!name || !address || !payment) {
+    alert('Please fill in all the checkout information!');
+    return;
+  }
+
+  // Kunin total
+  const total = document.getElementById('cart-total').textContent;
+
+  // Buoin ang order summary
+  let orderDetails = `Order Summary\n\nName: ${name}\nAddress: ${address}\nPayment: ${payment}\n\nItems:\n`;
+  cart.forEach(item => {
+    orderDetails += `${item.name} - $${item.price}\n`;
+  });
+  orderDetails += `\nTotal: $${total}`;
+
+  // Ipakita summary
+  alert(orderDetails);
+
+  // I-reset cart at form
+  cart = [];
+  renderCart();
+  document.getElementById('user-name').value = '';
+  document.getElementById('user-address').value = '';
+  document.getElementById('payment-method').value = '';
+
+  // Balik sa products page
+  showSection('products');
+}
+
+// ===== INITIAL RENDER =====
+renderProducts(); // Ipakita agad lahat ng products pag load ng page
+</script>
+
+</body>
+</html>
